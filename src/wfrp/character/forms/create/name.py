@@ -1,7 +1,9 @@
 from flask import redirect
 from flask import render_template
 from flask import url_for
+from wtforms import StringField
 from wtforms import SubmitField
+from wtforms.validators import DataRequired
 
 from wfrp.character.database import db
 from wfrp.character.forms.create.base import BaseCreateForm
@@ -9,6 +11,7 @@ from wfrp.character.forms.create.base import BaseCreateFormView
 
 
 class NameForm(BaseCreateForm):
+    name = StringField("Name", validators=[DataRequired()])
     submit = SubmitField("Select Name")
 
 
@@ -37,6 +40,7 @@ class NameFormView(BaseCreateFormView):
         )
 
     def update_character(self, form):
+        self.character.name = form.name.data
         self.character.status = "Active"
         self.character.create_data = {}
         db.session.commit()

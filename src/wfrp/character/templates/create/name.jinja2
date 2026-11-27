@@ -4,6 +4,10 @@
     <h1>Character Name</h1>
     <form action="" method="post">
         {{ form.hidden_tag() }}
+        <p>
+            {{ form.name.label }}<br>
+            {{ form.name }}
+        </p>
         <p>{{ form.submit() }}</p>
     </form>
 {% endblock %}
