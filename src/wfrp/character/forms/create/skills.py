@@ -17,12 +17,6 @@ from wfrp.character.forms.create.base import MultiCheckboxField
 class SkillsFormView(BaseCreateFormView):
 
     def get_form(self):
-        class SpeciesSkillsForm(BaseCreateForm):
-            pass
-
-        class CareerSkillsForm(BaseCreateForm):
-            pass
-
         class SkillsForm(BaseCreateForm):
             submit = SubmitField("Select Advances")
 
@@ -51,9 +45,15 @@ class SkillsFormView(BaseCreateFormView):
                     self.form_errors.append("The form has errors.")
                 return valid
 
+        class SpeciesSkillsForm(BaseCreateForm):
+            pass
+
+        class CareerSkillsForm(BaseCreateForm):
+            pass
+
         species_skills = SPECIES_DATA[self.character.species]["skills"]
         SpeciesSkillsForm.species_skills = MultiCheckboxField(
-            "species_skills", choices=species_skills
+            "Species Skills", choices=species_skills
         )
         career_skills = CAREER_DATA[self.character.career][self.character.career_title][
             "skills"

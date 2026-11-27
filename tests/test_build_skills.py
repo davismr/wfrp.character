@@ -1,5 +1,20 @@
+from wfrp.data.careers.data import CAREER_DATA
+
 from wfrp.character.database import db
 from wfrp.character.models.character import Character
+
+
+def test_get_view_careers(client):
+    for career in CAREER_DATA:
+        career_title = list(CAREER_DATA[career].keys())[1]
+        character = Character(
+            species="Human", career=career, career_title=career_title, status="Skills"
+        )
+        db.session.add(character)
+        db.session.commit()
+        response = client.get(f"/create/skills/{str(character.id)}")
+        assert response.status_code == 200
+        assert "<h1>Species and Career Skills</h1>" in response.text
 
 
 def test_get_view(client):

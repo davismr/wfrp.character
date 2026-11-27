@@ -26,7 +26,6 @@ class TalentsFormView(BaseCreateFormView):
                     talents.append(new_talent)
             self.character.create_data["talents"] = talents
             db.session.commit()
-        pass
 
     def get_form(self):
         class SpeciesTalentsForm(BaseCreateForm):
@@ -40,12 +39,16 @@ class TalentsFormView(BaseCreateFormView):
 
         self.initialise_form()
         for talent in self.character.create_data["talents"]:
+            if " or " in talent:
+                choices = talent.split(" or ")
+            else:
+                choices = [talent]
             setattr(
                 SpeciesTalentsForm,
                 talent,
                 RadioField(
                     talent,
-                    choices=[talent],
+                    choices=choices,
                     default=talent,
                     validators=[DataRequired()],
                 ),
